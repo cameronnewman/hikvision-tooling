@@ -77,7 +77,7 @@ var Commands = map[string]Command{
 	},
 	"activate": {
 		Name:        "activate",
-		Description: "Activate an inactive device with a new password",
+		Description: "Activate an inactive device with a plain-text password (rejected by current firmware; use `sadp isapi activate` or `sadp provision`)",
 		Template:    `<?xml version="1.0" encoding="utf-8"?><Probe><Uuid>%s</Uuid><MAC>%s</MAC><Types>activate</Types><Password>%s</Password></Probe>`,
 		NeedsMAC:    true,
 		NeedsPass:   true,

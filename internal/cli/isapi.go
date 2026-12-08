@@ -54,6 +54,12 @@ func ISAPICmd(args []string) error {
 	switch args[0] {
 	case "info":
 		return isapiInfoCmd(args[1:])
+	case "activate":
+		return isapiActivateCmd(args[1:])
+	case "dhcp":
+		return isapiDHCPCmd(args[1:])
+	case "reboot":
+		return isapiRebootCmd(args[1:])
 	default:
 		printISAPIUsage()
 		return fmt.Errorf("unknown isapi subcommand: %s", args[0])
@@ -64,12 +70,20 @@ func printISAPIUsage() {
 	out("Usage: sadp isapi <subcommand> [options]")
 	out("")
 	out("Subcommands:")
-	out("  info <HOST>   Fetch /ISAPI/System/deviceInfo from a device")
+	out("  info <HOST>       Fetch /ISAPI/System/deviceInfo from a device")
+	out("  activate <HOST>   Activate an inactive device (RSA challenge + AES; sets the admin password)")
+	out("  dhcp <HOST>       Switch interface 1 to DHCP (--reboot to apply)")
+	out("  reboot <HOST>     Reboot the device")
+	out("")
+	out("activate, dhcp and reboot read the password from HIKVISION_PASSWORD or --password-stdin,")
+	out("never from a flag, so it does not show in the process list.")
 	out("")
 	out("Examples:")
 	out("  sadp isapi info 192.168.1.64")
 	out("  sadp isapi info https://192.168.1.64:8443 --insecure")
 	out("  HIKVISION_USERNAME=admin HIKVISION_PASSWORD=secret sadp isapi info 192.168.1.64 --json")
+	out("  op read op://vault/item/password | sadp isapi activate --password-stdin 192.168.1.64")
+	out("  sadp isapi dhcp --reboot 192.168.1.64")
 }
 
 func isapiInfoCmd(args []string) error {

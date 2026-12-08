@@ -82,6 +82,8 @@ func Run(args []string) error {
 		return ResetCmd(args[1:])
 	case "isapi":
 		return ISAPICmd(args[1:])
+	case "provision":
+		return ProvisionCmd(args[1:])
 	case "help", "--help", "-h":
 		PrintUsage()
 		return nil
@@ -106,6 +108,10 @@ func PrintUsage() {
 	out("  send <IP> <cmd>    Send SADP XML command to a device (multicast/broadcast by default)")
 	out("  reset              Generate password reset code (firmware < 5.3.0)")
 	out("  isapi info <HOST>  Fetch device info via ISAPI (requires HIKVISION_USERNAME/PASSWORD)")
+	out("  isapi activate <HOST>   Activate an inactive device (encrypted ISAPI key exchange)")
+	out("  isapi dhcp <HOST>       Switch a device to DHCP (--reboot to apply)")
+	out("  isapi reboot <HOST>     Reboot a device")
+	out("  provision          Activate every inactive device, even on a shared factory IP (Linux, root)")
 	out("")
 	out("Environment Variables:")
 	out("  DISCOVERY_WORKERS   Number of concurrent workers (default: 100)")
